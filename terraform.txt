@@ -1,0 +1,137 @@
+# Explain the core concepts: Resources, Providers, and State
+Resources: The most important element - represents infrastructure objects (EC2 instance, S3 bucket, etc.)
+Providers: Plugins that interact with cloud providers, SaaS providers, and APIs
+State: File that maps real-world resources to your configuration and tracks metadata
+
+# what is a state file and why is it important?
+tracks resources, dependencies and without it, terraform couldn't track drift, or know what it's managing
+
+# why is state locking necessary?
+prevents conflicts, ensures consistency, automatic
+
+# what is a tf module?
+containers for multiple resources used together; reusability, organization, collaboration
+
+
+# tf commands
+terraform init
+terraform plan -out=tfplan
+terraform apply tfplan
+terraform destroy
+
+# what's the difference between plan and apply?
+plan is read only, shows expected changes, does NOT execute but can output expected execution
+apply executes, modifies resources, uodates state file
+
+
+
+# walk me through a basic terraform configuration file
+# Provider configuration
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+  required_version = ">= 1.0"
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+# Variables
+variable "aws_region" {
+  description = "AWS region"
+  type        = string
+  default     = "us-west-2"
+}
+
+# Data sources
+data "aws_ami" "ubuntu" {
+  most_recent = true
+  owners      = ["099720109477"]
+  
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-focal-20.04-amd64-server-*"]
+  }
+}
+
+# Resources
+resource "aws_instance" "web" {
+  ami           = data.aws_ami.ubuntu.id
+  instance_type = "t3.micro"
+  
+  tags = {
+    Name = "WebServer"
+  }
+}
+
+# Outputs
+output "instance_ip" {
+  value = aws_instance.web.public_ip
+}
+
+
+Best Practices and Security
+Q: What are Terraform best practices?
+A:
+Code Organization:
+
+Use modules for reusability
+Separate environments
+Use consistent naming conventions
+Keep configurations DRY (Don't Repeat Yourself)
+
+State Management:
+
+Use remote backend
+Enable state locking
+Use versioning and backup
+Never commit state files to version control
+
+Security:
+
+Use least-privilege IAM policies
+Store secrets in external systems (AWS Secrets Manager, HashiCorp Vault)
+Enable encryption for state files
+Use .terraformignore for sensitive files
+
+Version Control:
+
+Pin provider versions
+Use semantic versioning for modules
+Commit .terraform.lock.hcl
+Use pre-commit hooks for validation
+
+
+Q: How would you structure a real-world Terraform project?
+A:
+terraform-project/
+├── environments/
+│   ├── dev/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   ├── outputs.tf
+│   │   ├── terraform.tfvars
+│   │   └── backend.tf
+│   ├── staging/
+│   └── prod/
+├── modules/
+│   ├── vpc/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   ├── outputs.tf
+│   │   └── README.md
+│   ├── ec2/
+│   └── rds/
+├── shared/
+│   └── data.tf
+├── scripts/
+│   └── deploy.sh
+├── .gitignore
+├── .terraformignore
+├── README.md
+└── Makefile

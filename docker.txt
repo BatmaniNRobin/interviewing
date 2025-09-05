@@ -1,0 +1,44 @@
+# explain what this command is doing
+docker run -d \
+  --name webapp \
+  -p 8080:80 \
+  -v /host/logs:/app/logs \
+  -e NODE_ENV=production \
+  --restart=unless-stopped \
+  --memory="512m" \
+  myapp:latest
+
+# walk me through this docker file
+FROM ubuntu:20.04
+
+RUN apt-get update && apt-get install -y python3
+
+WORKDIR /app
+
+COPY requirements.txt .
+COPY . /app
+
+ENV NODE_ENV=production
+ENV PORT=3000
+
+EXPOSE 3000
+
+VOLUME ["/data"]
+
+USER appuser
+
+ENTRYPOINT ["python3", "app.py"]
+
+what are best practices when building dockerfiles?
+1. optimize layer caching
+2. minimize layers
+3. use multi-stage builds
+4. use .dockerignore
+
+what are security best practices?
+1. use non-root users
+2. scan images for vulns
+3. use minimal base images
+4. dont include secrets in images
+5. multi-stage builds
+6. limit container capabilities drop ALL

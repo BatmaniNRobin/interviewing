@@ -1,0 +1,33 @@
+# walk me through this pipeline structure
+stages:
+  - build
+  - test  
+  - deploy
+
+build_job:
+  stage: build
+  script:
+    - echo "Building application"
+
+test_job:
+  stage: test
+  script:
+    - echo "Running tests"
+
+deploy_job:
+  stage: deploy
+  script:
+    - echo "Deploying to production"
+
+
+# security for cicd
+1. no hardcoded secrets. masked/encrypted vars
+2. sast/dast scanning
+3. container scanning
+4. access controls, branch controls, RBAC, Service Accounts
+
+# cicd considerations
+1. performance optimization
+2. monitoring & observability
+3. testing linting
+4. compliance & governance - code quality

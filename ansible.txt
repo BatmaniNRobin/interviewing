@@ -1,0 +1,55 @@
+# what does the following command do?
+ansible-playbook -vvv ansible/roles/deploy_app.yml
+
+# what is the following command doing?
+ansible-playbook site.yml --check
+
+# With diff to see what would change
+ansible-playbook site.yml --check --diff
+
+# what are playbooks, inventory files, and tasks?
+playbooks: YAML files containing instructions for automation
+inventories: files defining the hosts and groups to target
+tasks: actions within a playbook
+
+# what are ansible handlers for?
+tasks designed to only run when explicitly notified by another task
+
+# walk me through this inventory file:
+all:
+  children:
+    webservers:
+      hosts:
+        web1.example.com:
+        web2.example.com:
+    databases:
+      hosts:
+        db1.example.com:
+          ansible_host: 192.168.1.100
+
+
+# walk me thorough this playbook:
+---
+- name: Web server setup              # Play name
+  hosts: webservers                   # Target hosts
+  become: yes                         # Privilege escalation
+  vars:                              # Variables
+    http_port: 80
+  
+  tasks:                             # List of tasks
+    - name: Install Apache
+      yum:
+        name: httpd
+        state: present
+      
+    - name: Start Apache
+      service:
+        name: httpd
+        state: started
+      notify: restart apache          # Trigger handler
+  
+  handlers:                          # Event-driven tasks
+    - name: restart apache
+      service:
+        name: httpd
+        state: restarted
