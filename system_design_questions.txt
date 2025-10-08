@@ -1,0 +1,119 @@
+
+# System Design Questions: CI/CD
+
+1. How would you design a scalable CI/CD pipeline for a large organization with hundreds of microservices?
+A: Use a modular, templated pipeline approach (YAML templates, shared libraries), dynamic pipeline generation, parallel execution, and distributed runners. Use microservice-specific triggers and caching.
+
+2. What strategies would you use to ensure zero-downtime deployments?
+A: Use blue/green or canary deployments, health checks, traffic shifting, and automated rollback on failure. Leverage orchestration tools (Kubernetes, service mesh) for traffic management.
+
+3. How would you design a pipeline to support multi-cloud or hybrid deployments?
+A: Abstract cloud-specific logic into reusable modules, use infrastructure-as-code (Terraform, Pulumi), and leverage cloud-agnostic CI/CD tools. Use environment variables and secrets management for cloud credentials.
+
+4. How would you secure secrets and credentials in your CI/CD system?
+A: Use secret management tools (Vault, AWS Secrets Manager), never hardcode secrets, use encrypted environment variables, and restrict access via RBAC.
+
+5. How would you design for rollback and disaster recovery in your pipeline?
+A: Implement versioned artifacts, maintain previous deployment manifests, automate rollback steps, and backup critical data. Test rollback procedures regularly.
+
+6. How would you handle pipeline performance bottlenecks and optimize build times?
+A: Use build caching, parallelize jobs, optimize dependencies, use incremental builds, and monitor pipeline metrics to identify slow steps.
+
+7. How would you implement compliance, audit, and traceability in your CI/CD workflows?
+A: Enforce code reviews, use signed commits, maintain audit logs, integrate security/compliance scans, and tag releases with metadata.
+
+
+# System Design Questions: Kubernetes
+
+1. How would you design a multi-tenant Kubernetes cluster for multiple teams?
+A: Use namespaces for isolation, apply RBAC for access control, use network policies to restrict traffic, and resource quotas to prevent noisy neighbor issues.
+
+2. How would you ensure high availability and disaster recovery for your Kubernetes control plane?
+A: Deploy control plane components in multiple availability zones, use etcd clustering with regular backups, and automate cluster recovery.
+
+3. How would you design a secure network policy for a Kubernetes cluster?
+A: Use Kubernetes NetworkPolicies to restrict pod-to-pod and pod-to-external traffic, apply least privilege, and audit network flows.
+
+4. How would you handle application secrets and sensitive data in Kubernetes?
+A: Store secrets in Kubernetes Secrets (encrypted at rest), use external secret managers, and restrict access via RBAC.
+
+5. How would you design for auto-scaling and cost optimization in Kubernetes?
+A: Use Horizontal/Vertical Pod Autoscalers, Cluster Autoscaler, set resource requests/limits, and use spot/preemptible nodes where appropriate.
+
+6. How would you implement blue/green or canary deployments in Kubernetes?
+A: Use Deployments with multiple ReplicaSets, leverage Service selectors, and use tools like Argo Rollouts or Flagger for progressive delivery.
+
+7. How would you monitor, log, and alert on cluster and application health?
+A: Use Prometheus/Grafana for metrics, EFK/ELK stack for logs, and set up alerting with Alertmanager or cloud-native tools.
+
+
+# System Design Questions: Docker
+
+1. How would you design a secure container image build and distribution pipeline?
+A: Use trusted build systems, scan images for vulnerabilities, sign images, and use private registries with access controls.
+
+2. How would you manage and orchestrate thousands of containers across multiple hosts?
+A: Use orchestration platforms like Kubernetes or Docker Swarm, implement service discovery, and automate scaling and recovery.
+
+3. How would you handle persistent storage for stateful Docker containers?
+A: Use Docker volumes mapped to external storage (NFS, cloud block storage), or leverage orchestration platform storage abstractions.
+
+4. How would you design for container networking and service discovery?
+A: Use overlay networks, DNS-based service discovery, and leverage orchestration-native networking features.
+
+5. How would you ensure container image provenance and vulnerability scanning?
+A: Use image signing (Notary, Cosign), integrate vulnerability scanners (Trivy, Clair) into CI/CD, and enforce policies on image pulls.
+
+6. How would you handle secrets and sensitive data in Docker containers?
+A: Use Docker secrets (Swarm), environment variables from secret stores, or mount secrets at runtime; never bake secrets into images.
+
+7. How would you optimize Docker image size and build performance?
+A: Use minimal base images, multi-stage builds, .dockerignore, and layer caching.
+
+
+# System Design Questions: Ansible
+
+1. How would you design an Ansible automation platform for managing thousands of servers?
+A: Use Ansible Tower/AWX for centralized management, inventory grouping, RBAC, and job scheduling. Use dynamic inventories for cloud resources.
+
+2. How would you structure your playbooks and roles for reusability and maintainability?
+A: Use roles for modularity, group variables, and separate environment-specific configs. Use Ansible Galaxy for sharing roles.
+
+3. How would you handle secrets and sensitive data in Ansible?
+A: Use Ansible Vault to encrypt secrets, integrate with external secret managers, and avoid plaintext secrets in playbooks.
+
+4. How would you design for idempotency and error recovery in Ansible runs?
+A: Write idempotent tasks, use handlers for state changes, and implement error handling with blocks and rescue.
+
+5. How would you implement testing and validation for your Ansible code?
+A: Use Molecule for role testing, linting tools, and CI pipelines for syntax and integration tests.
+
+6. How would you scale Ansible execution for large inventories?
+A: Use forks to parallelize, delegate tasks, and use Tower/AWX for distributed execution.
+
+7. How would you integrate Ansible with CI/CD and other automation tools?
+A: Trigger Ansible runs from CI/CD pipelines, use API/webhooks, and integrate with version control for playbook management.
+
+
+# System Design Questions: Helm
+
+1. How would you design a Helm chart repository for a large organization?
+A: Use an internal chart repository (ChartMuseum, OCI registry), enforce access controls, and automate chart publishing and validation.
+
+2. How would you structure Helm charts for complex, multi-service applications?
+A: Use umbrella charts with subcharts, leverage values files for overrides, and document dependencies clearly.
+
+3. How would you manage secrets and sensitive values in Helm releases?
+A: Use external secret management tools (Sealed Secrets, HashiCorp Vault), never store secrets in values.yaml, and use encrypted values.
+
+4. How would you implement versioning and rollback for Helm deployments?
+A: Use semantic versioning for charts, enable Helm's built-in rollback, and maintain a changelog for releases.
+
+5. How would you handle Helm chart testing and validation?
+A: Use helm lint, helm test, and CI pipelines for chart validation and integration testing.
+
+6. How would you design for multi-environment deployments using Helm?
+A: Use separate values files or overlays for each environment, and automate deployments via CI/CD.
+
+7. How would you integrate Helm with GitOps workflows?
+A: Store Helm manifests in Git, use tools like ArgoCD or Flux for automated sync, and manage releases declaratively.

@@ -1,3 +1,2 @@
 # todos
-need to do kubernetes
-need to clean up other files, separate answers from questions
+review newly added stuff and update / modify as necessary

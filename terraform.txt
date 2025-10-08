@@ -1,31 +1,31 @@
-# Explain the core concepts: Resources, Providers, and State
+1. Explain the core concepts: Resources, Providers, and State
 Resources: The most important element - represents infrastructure objects (EC2 instance, S3 bucket, etc.)
 Providers: Plugins that interact with cloud providers, SaaS providers, and APIs
 State: File that maps real-world resources to your configuration and tracks metadata
 
-# what is a state file and why is it important?
+2. what is a state file and why is it important?
 tracks resources, dependencies and without it, terraform couldn't track drift, or know what it's managing
 
-# why is state locking necessary?
+3. why is state locking necessary?
 prevents conflicts, ensures consistency, automatic
 
-# what is a tf module?
+4. what is a tf module?
 containers for multiple resources used together; reusability, organization, collaboration
 
 
-# tf commands
+5. tf commands
 terraform init
 terraform plan -out=tfplan
 terraform apply tfplan
 terraform destroy
 
-# what's the difference between plan and apply?
+6. what's the difference between plan and apply?
 plan is read only, shows expected changes, does NOT execute but can output expected execution
 apply executes, modifies resources, uodates state file
 
 
 
-# walk me through a basic terraform configuration file
+7. walk me through a basic terraform configuration file
 # Provider configuration
 terraform {
   required_providers {

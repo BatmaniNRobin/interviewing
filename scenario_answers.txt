@@ -1,0 +1,29 @@
+# Scenario-Based Answers: CI/CD
+
+1. If a critical hotfix is blocked by a failed security scan, first assess the risk of the vulnerability. If the risk is low and the hotfix is urgent, follow an emergency change process with approvals, document the exception, and plan remediation. Never bypass security without proper sign-off.
+2. For a partial deployment failure, roll back to the previous stable state using automated rollback or manual intervention. Implement atomic deployments and health checks to prevent partial updates in the future.
+3. To resolve slow builds after adding microservices, analyze pipeline logs to identify bottlenecks, enable parallel builds, cache dependencies, and optimize build steps. Consider splitting pipelines for independent services.
+
+# Scenario-Based Answers: Kubernetes
+
+1. For a Pod in CrashLoopBackOff, check pod logs and events, review resource limits, investigate configuration or image issues, and fix the root cause before restarting the pod.
+2. If a critical namespace is deleted, attempt to restore from etcd backup or redeploy workloads using infrastructure-as-code. Prevent recurrence by restricting permissions and enabling resource protection policies.
+3. To migrate workloads with minimal downtime, use tools like Velero or GitOps, synchronize resources to the new cluster, gradually shift traffic, and validate before decommissioning the old cluster.
+
+# Scenario-Based Answers: Docker
+
+1. If an app fails in staging with a networking error, compare environment configs, check exposed ports, network modes, and DNS settings. Use docker logs and exec to debug inside the container.
+2. For a critical base image vulnerability, update the base image, rebuild and redeploy all affected containers, and communicate the risk and mitigation steps to stakeholders.
+3. To prevent data loss after container restarts, use Docker volumes or bind mounts for persistent storage, and avoid storing important data inside the container filesystem.
+
+# Scenario-Based Answers: Ansible
+
+1. For playbook failures on some hosts, compare host variables, check connectivity, review error messages, and use --limit and --step to isolate the issue. Fix configuration drift or missing dependencies.
+2. If a secret is committed to a public repo, immediately rotate the secret, remove it from history (e.g., git filter-branch), and notify affected parties. Implement pre-commit hooks to prevent future leaks.
+3. To update a package on thousands of servers, use rolling updates with batch sizes, maintenance windows, and health checks. Monitor progress and roll back if issues are detected.
+
+# Scenario-Based Answers: Helm
+
+1. If a Helm upgrade fails, use 'helm rollback' to revert to the previous release, review error logs, and test upgrades in staging before retrying in production.
+2. To deploy the same chart to multiple environments, use separate values files or environment overlays, and automate deployments via CI/CD.
+3. If a Helm release is missing a required secret, check the values files, ensure the secret exists in the cluster, and redeploy or patch as needed.

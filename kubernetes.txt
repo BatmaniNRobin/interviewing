@@ -1,0 +1,85 @@
+
+# Kubernetes Interview Questions
+
+# Core Concepts
+Q: What is Kubernetes and what problem does it solve?
+A: Kubernetes is an open-source container orchestration platform that automates deployment, scaling, and management of containerized applications.
+
+Q: What are Pods?
+A: The smallest deployable unit in Kubernetes, a Pod encapsulates one or more containers that share storage, network, and a specification for how to run the containers.
+
+Q: What is a Node?
+A: A worker machine in Kubernetes, can be a VM or physical machine, runs Pods and is managed by the control plane.
+
+Q: What is a Cluster?
+A: A set of nodes (worker machines) managed by a control plane, running containerized applications.
+
+Q: What is the Control Plane?
+A: The set of components (API server, scheduler, controller manager, etcd) that manage the Kubernetes cluster.
+
+# Deployments & Services
+Q: What is a Deployment?
+A: A resource that manages a set of identical Pods, provides declarative updates, scaling, and rollback.
+
+Q: What is a Service?
+A: An abstraction that exposes a set of Pods as a network service, enabling stable networking and load balancing.
+
+Q: What types of Services exist?
+A: ClusterIP (default, internal), NodePort (exposes on node IP), LoadBalancer (external load balancer), ExternalName (DNS alias).
+
+Q: What is a ConfigMap and a Secret?
+A: ConfigMap stores non-confidential config data; Secret stores sensitive data like passwords, tokens, or keys.
+
+# Networking
+Q: How does networking work in Kubernetes?
+A: Every Pod gets its own IP, all Pods can communicate by default, network policies can restrict traffic, Services provide stable endpoints.
+
+Q: What is an Ingress?
+A: API object that manages external access to services, typically HTTP, provides routing, SSL termination, and virtual hosting.
+
+# Storage
+Q: What is a PersistentVolume (PV) and PersistentVolumeClaim (PVC)?
+A: PV is a piece of storage in the cluster; PVC is a request for storage by a user. PVCs bind to PVs.
+
+# Scheduling & Scaling
+Q: How does Kubernetes schedule Pods?
+A: Scheduler assigns Pods to Nodes based on resource requirements, constraints, and policies.
+
+Q: How do you scale applications in Kubernetes?
+A: Use Deployments or StatefulSets with 'kubectl scale' or by editing replicas; Horizontal Pod Autoscaler can scale based on metrics.
+
+# Security
+Q: How is security managed in Kubernetes?
+A: RBAC for access control, Network Policies for traffic, Secrets for sensitive data, Pod Security Policies (deprecated), Admission Controllers.
+
+# Best Practices
+Q: What are Kubernetes best practices?
+A:
+- Use namespaces for environment separation
+- Use resource requests/limits
+- Store secrets securely
+- Use liveness/readiness probes
+- Version control manifests
+- Use labels and selectors
+- Monitor and log cluster activity
+
+# Example: Basic Deployment YAML
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+	name: nginx-deployment
+spec:
+	replicas: 2
+	selector:
+		matchLabels:
+			app: nginx
+	template:
+		metadata:
+			labels:
+				app: nginx
+		spec:
+			containers:
+			- name: nginx
+				image: nginx:1.21
+				ports:
+				- containerPort: 80

@@ -1,0 +1,29 @@
+# Scenario-Based Questions: CI/CD
+
+1. Your team needs to deploy a critical hotfix to production, but the pipeline is currently blocked by a failed security scan. What steps do you take?
+2. A deployment to production failed halfway, leaving some services updated and others not. How do you recover and prevent this in the future?
+3. You notice that builds are taking much longer after adding new microservices. How do you diagnose and resolve the slowdown?
+
+# Scenario-Based Questions: Kubernetes
+
+1. A Pod is stuck in CrashLoopBackOff. How do you troubleshoot and resolve the issue?
+2. A team accidentally deleted a namespace with critical workloads. How do you recover and prevent recurrence?
+3. You need to migrate workloads to a new Kubernetes cluster with minimal downtime. How do you plan and execute this?
+
+# Scenario-Based Questions: Docker
+
+1. A containerized app works locally but fails in staging with a networking error. How do you debug and fix it?
+2. You discover a critical vulnerability in a base image used by hundreds of containers. What is your response plan?
+3. Persistent data in a container is lost after a restart. How do you redesign for data durability?
+
+# Scenario-Based Questions: Ansible
+
+1. An Ansible playbook fails on some hosts but not others. How do you identify and fix the root cause?
+2. A secret accidentally gets committed to a public repo. What steps do you take to remediate?
+3. You need to update a package on thousands of servers with minimal disruption. How do you approach this?
+
+# Scenario-Based Questions: Helm
+
+1. A Helm upgrade fails, leaving the application in an inconsistent state. How do you recover?
+2. You need to deploy the same chart to multiple environments with different configs. How do you manage this?
+3. A user reports that a Helm release is missing a required secret. How do you debug and resolve the issue?
