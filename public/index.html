@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mock Interview Loop</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Mock Interview Loop</h1>
+      <p>Timed voice practice, transcription, rubric scoring, and improvement tracking.</p>
+    </header>
+
+    <main>
+      <section class="card controls" aria-labelledby="setup-heading">
+        <h2 id="setup-heading">Start a session</h2>
+        <label>
+          Interview type
+          <select id="type">
+            <option value="system_design">System design</option>
+            <option value="behavioral">Behavioral / STAR</option>
+          </select>
+        </label>
+        <label>
+          Target length
+          <select id="targetSeconds">
+            <option value="120">2 minutes</option>
+            <option value="180" selected>3 minutes</option>
+            <option value="300">5 minutes</option>
+            <option value="480">8 minutes</option>
+          </select>
+        </label>
+        <button id="startSession">Start timed session</button>
+      </section>
+
+      <section class="card hidden" id="sessionCard" aria-live="polite">
+        <div class="session-topline">
+          <span class="pill" id="sessionType"></span>
+          <strong id="timer">00:00</strong>
+        </div>
+        <h2>Prompt</h2>
+        <p id="promptText" class="prompt"></p>
+        <div id="storyHints"></div>
+
+        <div class="recorder">
+          <button id="recordButton">Enable microphone and record</button>
+          <button id="stopButton" disabled>Stop recording</button>
+          <button id="submitAudio" disabled>Submit audio answer</button>
+        </div>
+        <p class="muted">Audio stays in the browser until submitted. If microphone access is unavailable, type or paste an answer below.</p>
+
+        <details>
+          <summary>Typed/offline answer fallback</summary>
+          <textarea id="typedAnswer" rows="7" placeholder="Type an answer for offline development or when no microphone is available"></textarea>
+          <button id="submitText">Submit typed answer</button>
+        </details>
+
+        <button id="cancelSession" class="secondary">Cancel session</button>
+      </section>
+
+      <section class="card hidden" id="resultCard">
+        <h2>Latest score</h2>
+        <div id="scoreSummary"></div>
+        <h3>Transcript</h3>
+        <p id="transcript" class="transcript"></p>
+        <h3>Feedback</h3>
+        <ul id="feedback"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Improvement history</h2>
+        <div id="trendSummary" class="trend"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Type</th><th>Score</th><th>Prompt</th></tr></thead>
+            <tbody id="historyRows"><tr><td colspan="4">No completed sessions yet.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>STAR story bank</h2>
+        <p class="muted">Stories in <code>star-stories/*.md</code> are loaded automatically. You can also import Markdown here. Format: <code>docs/star-format.md</code>.</p>
+        <textarea id="storyMarkdown" rows="7" placeholder="# Story: Example&#10;tags: conflict, leadership&#10;&#10;## Situation&#10;..."></textarea>
+        <button id="importStory">Import STAR story</button>
+        <div id="storyCount" class="muted"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

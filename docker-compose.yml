@@ -1,0 +1,21 @@
+services:
+  mock-interview-loop:
+    build: .
+    image: mock-interview-loop:local
+    ports:
+      - "127.0.0.1:4173:4173"
+    environment:
+      PORT: 4173
+      DATA_FILE: /data/interview-db.json
+      TRANSCRIPTION_PROVIDER: ${TRANSCRIPTION_PROVIDER:-fake}
+      WHISPER_API_KEY: ${WHISPER_API_KEY:-}
+      WHISPER_BASE_URL: ${WHISPER_BASE_URL:-}
+      WHISPER_MODEL: ${WHISPER_MODEL:-whisper-1}
+      SCORER_API_URL: ${SCORER_API_URL:-}
+      SCORER_API_KEY: ${SCORER_API_KEY:-}
+    volumes:
+      - interview-data:/data
+    restart: unless-stopped
+
+volumes:
+  interview-data:
